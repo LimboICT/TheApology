@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>For Abby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose: #b5405a;
+  --rose-deep: #7a1e34;
+  --rose-mid: #c9566d;
+  --rose-pale: #f2d5db;
+  --rose-ghost: #fdf0f2;
+  --blush: #e8b4be;
+  --cream: #faf6f3;
+  --ink: #1a0a0e;
+  --ink-mid: #3d1822;
+  --ink-soft: rgba(26,10,14,0.55);
+  --gold: #c9a96e;
+  --gold-pale: #f5ead5;
+  --white: #fff;
+}
+
+html, body { width:100%; height:100%; overflow:hidden; -webkit-font-smoothing:antialiased; touch-action:manipulation; }
+
+body { font-family:'Cormorant Garamond', Georgia, serif; background:#000; }
+
+#app { width:100vw; height:100vh; height:-webkit-fill-available; position:relative; overflow:hidden; }
+
+.screen {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity 1.4s ease;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.screen.active { opacity:1; pointer-events:all; }
+
+/* ─── START ─── */
+#screen-start { background:#000; }
+
+.grain-overlay {
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.6;
+}
+
+.particles { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+.particle {
+  position:absolute; border-radius:50%;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform:translateY(100vh) translateX(0); opacity:0; }
+  8% { opacity:1; }
+  88% { opacity:0.2; }
+  100% { transform:translateY(-10vh) translateX(20px); opacity:0; }
+}
+
+.start-center { position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:56px; }
+
+.start-monogram {
+  font-family:'Cormorant Garamond', serif;
+  font-size:11px; font-weight:300; letter-spacing:8px;
+  text-transform:uppercase; color:rgba(255,255,255,0.25);
+}
+
+.start-btn {
+  position:relative;
+  background:transparent;
+  border:none;
+  color:#fff;
+  font-family:'Cormorant Garamond', serif;
+  font-size:13px; font-weight:300;
+  letter-spacing:10px; text-transform:uppercase;
+  padding:20px 60px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  animation:btnPulse 3s ease-in-out infinite;
+}
+.start-btn::before, .start-btn::after {
+  content:''; position:absolute;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:1px;
+  transition:all 0.6s ease;
+}
+.start-btn::before { inset:0; }
+.start-btn::after { inset:-6px; border-color:rgba(255,255,255,0.07); }
+.start-btn:active { transform:scale(0.97); }
+
+@keyframes btnPulse {
+  0%,100% { opacity:0.7; }
+  50% { opacity:1; }
+}
+
+.start-tagline {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic; font-size:15px; font-weight:300;
+  color:rgba(255,255,255,0.18); letter-spacing:1px;
+}
+
+/* ─── CINEMATIC SCREENS ─── */
+.cinematic {
+  justify-content:flex-start;
+  overflow-y:scroll; -webkit-overflow-scrolling:touch;
+  padding-top:max(env(safe-area-inset-top), 64px);
+  padding-bottom:140px;
+  padding-left:32px; padding-right:32px;
+  scroll-behavior:smooth;
+}
+
+#screen-s1 { background:#000; }
+#screen-s2 {
+  background: linear-gradient(160deg, #200812 0%, #3d0e1e 50%, #1a0008 100%);
+}
+#screen-s3 {
+  background: linear-gradient(160deg, #f5e0e5 0%, #fdf0f2 60%, #f0d4da 100%);
+}
+
+.screen-rule {
+  width:1px; height:48px;
+  background:linear-gradient(to bottom, transparent, currentColor, transparent);
+  margin:0 auto 40px;
+  opacity:0.25;
+}
+#screen-s1 .screen-rule { color:#fff; }
+#screen-s2 .screen-rule { color:#b5405a; }
+#screen-s3 .screen-rule { color:#b5405a; }
+
+.typo-text {
+  font-size:clamp(17px, 4.4vw, 21px);
+  line-height:2;
+  text-align:center;
+  max-width:560px; width:100%;
+  margin:0 auto;
+  font-weight:300;
+}
+
+#screen-s1 .typo-text { color:rgba(255,255,255,0.88); }
+#screen-s2 .typo-text { color:rgba(255,220,228,0.9); }
+#screen-s3 .typo-text { color:#3a1018; }
+
+.hello-block {
+  display:flex; flex-direction:column; align-items:center;
+  margin-bottom:48px;
+}
+.hello-eyebrow {
+  font-family:'Inter', sans-serif; font-size:10px; font-weight:400;
+  letter-spacing:6px; text-transform:uppercase;
+  color:rgba(255,255,255,0.2); margin-bottom:16px;
+}
+#hello-text {
+  font-size:clamp(36px, 10vw, 56px);
+  font-weight:300; letter-spacing:4px;
+  color:rgba(255,255,255,0.95);
+  text-shadow: 0 0 60px rgba(255,255,255,0.12);
+}
+.hello-rule {
+  width:40px; height:1px;
+  background:rgba(255,255,255,0.2);
+  margin-top:20px;
+}
+
+.paragraph-block {
+  margin-bottom:20px; min-height:1em;
+}
+
+.next-btn {
+  display:block; margin:48px auto 0;
+  background:transparent;
+  font-family:'Inter', sans-serif;
+  font-size:10px; font-weight:400;
+  letter-spacing:5px; text-transform:uppercase;
+  padding:14px 40px;
+  cursor:pointer; border-radius:0;
+  opacity:0; transition:opacity 1s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;
+}
+.next-btn::after {
+  content:''; position:absolute; inset:0;
+  border:1px solid currentColor; opacity:0.3;
+  transition:opacity 0.3s ease;
+}
+.next-btn:hover::after { opacity:0.6; }
+.next-btn.visible { opacity:1; }
+.next-btn:active { transform:scale(0.97); }
+
+#screen-s1 .next-btn { color:rgba(255,255,255,0.6); }
+#screen-s2 .next-btn { color:rgba(255,200,210,0.6); }
+#screen-s3 .next-btn { color:rgba(60,16,28,0.6); }
+
+/* ─── YES/NO ─── */
+#screen-yn {
+  background:linear-gradient(160deg, #200812 0%, #3d0e1e 50%, #1a0008 100%);
+}
+
+.yn-inner { display:flex; flex-direction:column; align-items:center; gap:0; width:100%; padding:0 32px; }
+
+.yn-eyebrow {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:6px; text-transform:uppercase;
+  color:rgba(255,180,195,0.3); margin-bottom:32px;
+  opacity:0; transition:opacity 1.2s ease;
+}
+.yn-eyebrow.visible { opacity:1; }
+
+.yn-question {
+  font-size:clamp(22px, 6vw, 34px); font-weight:300;
+  color:rgba(255,220,228,0.92);
+  text-align:center; line-height:1.6;
+  max-width:480px;
+  margin-bottom:64px;
+  opacity:0; transform:translateY(16px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+  font-style:italic;
+}
+.yn-question.visible { opacity:1; transform:translateY(0); }
+
+/* FIX: Yes/No buttons side by side, No button NOT inside Yes */
+.yn-buttons {
+  display:flex;
+  flex-direction:row;
+  gap:20px;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  position:relative;
+  min-height:80px;
+}
+
+.yn-btn {
+  font-family:'Inter', sans-serif; font-size:11px; font-weight:400;
+  letter-spacing:5px; text-transform:uppercase;
+  cursor:pointer; border-radius:0;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform 0.15s ease;
+  padding:16px 44px;
+  flex-shrink:0;
+}
+.yn-btn:active { transform:scale(0.96); }
+
+#btn-yes {
+  background:#b5405a; color:#fff;
+  border:1px solid #b5405a;
+  box-shadow:0 8px 32px rgba(181,64,90,0.35);
+}
+#btn-no {
+  background:transparent;
+  color:rgba(255,200,210,0.6);
+  border:1px solid rgba(255,200,210,0.25);
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ─── YES ─── */
+#screen-yes { background:#000; }
+.yes-explosion { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
+.heart-particle {
+  position:absolute; font-size:20px;
+  opacity:0; animation:heartFly 2.2s ease-out forwards;
+}
+@keyframes heartFly {
+  0% { opacity:1; transform:translateY(0) scale(0.4) rotate(0deg); }
+  100% { opacity:0; transform:translateY(-220px) scale(1.6) rotate(45deg); }
+}
+
+.yes-text {
+  font-size:clamp(22px, 5.5vw, 32px); font-weight:300; font-style:italic;
+  color:rgba(255,255,255,0.9);
+  text-align:center; line-height:1.9;
+  max-width:480px; padding:0 32px;
+  opacity:0; transform:translateY(12px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+  position:relative; z-index:2;
+}
+.yes-text.visible { opacity:1; transform:translateY(0); }
+
+/* ─── TEXTBOX ─── */
+#screen-textbox { background:var(--cream, #faf6f3); }
+
+.textbox-wrap {
+  width:88%; max-width:500px;
+  display:flex; flex-direction:column; align-items:center; gap:24px;
+  opacity:0; transform:translateY(16px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+.textbox-wrap.visible { opacity:1; transform:translateY(0); }
+
+.textbox-eyebrow {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:5px; text-transform:uppercase;
+  color:rgba(122,30,52,0.4);
+}
+.textbox-label {
+  font-size:clamp(18px, 4.5vw, 24px); font-weight:300; font-style:italic;
+  color:#3a1018; text-align:center; line-height:1.6;
+}
+
+#abby-message {
+  width:100%; min-height:200px;
+  background:rgba(255,255,255,0.8);
+  border:1px solid rgba(181,64,90,0.2);
+  border-radius:2px;
+  padding:20px 22px;
+  font-family:'Cormorant Garamond', serif;
+  font-size:17px; font-weight:300;
+  color:#1a0a0e; resize:none; outline:none;
+  -webkit-appearance:none;
+  line-height:1.8;
+  transition:border-color 0.3s ease;
+}
+#abby-message:focus { border-color:rgba(181,64,90,0.5); }
+#abby-message::placeholder { color:rgba(100,40,55,0.3); font-style:italic; }
+
+.submit-btn {
+  background:transparent; color:#b5405a;
+  border:1px solid rgba(181,64,90,0.35);
+  font-family:'Inter', sans-serif; font-size:10px; font-weight:400;
+  letter-spacing:5px; text-transform:uppercase;
+  padding:15px 48px; border-radius:0;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:all 0.2s ease;
+}
+.submit-btn:active { transform:scale(0.97); background:rgba(181,64,90,0.06); }
+
+/* ─── GALLERY ─── */
+#screen-gallery { background:#000; overflow:hidden; }
+
+.gallery-label {
+  position:absolute;
+  top:calc(max(env(safe-area-inset-top), 20px) + 16px);
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:6px; text-transform:uppercase;
+  color:rgba(255,255,255,0.2); z-index:10; pointer-events:none;
+}
+
+.gallery-track {
+  display:flex; align-items:center;
+  height:100%; gap:0; will-change:transform;
+}
+
+.gallery-slide {
+  min-width:100vw; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  position:relative;
+}
+
+.gallery-photo {
+  width:68vw; max-width:300px;
+  aspect-ratio:4/5;
+  border-radius:2px;
+  object-fit:cover;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.gallery-placeholder {
+  width:68vw; max-width:300px;
+  aspect-ratio:4/5;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:2px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:12px;
+  background:rgba(255,255,255,0.03);
+}
+.gallery-placeholder-icon {
+  width:36px; height:36px;
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; opacity:0.4;
+}
+.gallery-placeholder-text {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:3px; text-transform:uppercase;
+  color:rgba(255,255,255,0.2);
+}
+
+.gallery-date {
+  margin-top:28px;
+  font-family:'Cormorant Garamond', serif;
+  font-size:13px; font-weight:300; font-style:italic;
+  letter-spacing:2px; color:rgba(255,255,255,0.35);
+}
+
+.gallery-nav-wrap {
+  position:absolute;
+  bottom:calc(max(env(safe-area-inset-bottom), 24px) + 52px);
+  left:0; right:0;
+  display:flex; justify-content:center; align-items:center; gap:8px;
+  z-index:15; pointer-events:none;
+}
+.gallery-dot {
+  width:4px; height:4px; border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  transition:all 0.4s ease; flex-shrink:0;
+}
+.gallery-dot.active { background:rgba(255,255,255,0.7); width:20px; border-radius:2px; }
+
+.gallery-arrow {
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:transparent; border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.35);
+  font-size:20px; width:44px; height:44px;
+  border-radius:50%; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+  transition:all 0.2s ease; z-index:20;
+  font-family:'Inter', sans-serif; font-weight:300;
+}
+.gallery-arrow:active { color:#fff; border-color:rgba(255,255,255,0.4); }
+.gallery-arrow.prev { left:16px; }
+.gallery-arrow.next { right:16px; }
+
+.gallery-continue {
+  position:absolute;
+  bottom:calc(max(env(safe-area-inset-bottom), 16px) + 10px);
+  right:24px;
+  background:transparent; border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.4);
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:4px; text-transform:uppercase;
+  padding:11px 24px; border-radius:0; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  opacity:0; transition:opacity 0.8s ease; z-index:30;
+}
+.gallery-continue.visible { opacity:1; }
+
+/* ─── FUN ─── */
+#screen-fun {
+  background:var(--cream, #faf6f3);
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  justify-content:flex-start;
+  padding-top:max(env(safe-area-inset-top), 56px);
+  padding-bottom:60px;
+  padding-left:24px; padding-right:24px;
+  gap:0;
+}
+
+.fun-header {
+  width:100%; text-align:center;
+  margin-bottom:44px; padding-top:8px;
+}
+.fun-eyebrow {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:6px; text-transform:uppercase;
+  color:rgba(122,30,52,0.3); margin-bottom:14px;
+  display:block;
+}
+.fun-title {
+  font-size:clamp(28px, 7vw, 38px); font-weight:300; font-style:italic;
+  color:#3a1018; letter-spacing:1px;
+}
+
+.fun-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:12px; max-width:480px; width:100%;
+}
+
+.fun-card {
+  background:rgba(255,255,255,0.7);
+  border:1px solid rgba(181,64,90,0.12);
+  border-radius:2px; padding:28px 16px 24px;
+  text-align:center; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:all 0.2s ease;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.fun-card:active { transform:scale(0.97); background:rgba(255,255,255,0.95); }
+
+.fun-icon-wrap {
+  width:48px; height:48px; border-radius:50%;
+  background:rgba(181,64,90,0.07);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+.fun-card-title {
+  font-family:'Inter', sans-serif; font-size:10px; font-weight:400;
+  letter-spacing:2px; text-transform:uppercase; color:#7a1e34;
+}
+.fun-card-sub {
+  font-family:'Cormorant Garamond', serif; font-size:13px; font-weight:300; font-style:italic;
+  color:rgba(100,30,50,0.5); line-height:1.5;
+}
+
+/* ─── OVERLAY ─── */
+.overlay {
+  position:fixed; inset:0; z-index:100;
+  background:var(--cream, #faf6f3);
+  display:flex; flex-direction:column; align-items:center;
+  padding:max(env(safe-area-inset-top), 60px) 24px max(env(safe-area-inset-bottom), 40px);
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  opacity:0; pointer-events:none; transition:opacity 0.5s ease;
+}
+.overlay.open { opacity:1; pointer-events:all; }
+
+.overlay-close {
+  position:fixed; top:calc(max(env(safe-area-inset-top), 20px) + 4px);
+  right:20px; z-index:200;
+  background:transparent; border:1px solid rgba(122,30,52,0.2);
+  color:rgba(122,30,52,0.6); font-size:18px;
+  width:36px; height:36px; border-radius:50%;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent; font-family:'Inter', sans-serif; font-weight:300;
+}
+
+.overlay-eyebrow {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:6px; text-transform:uppercase;
+  color:rgba(122,30,52,0.3); margin-bottom:12px;
+  text-align:center;
+}
+.overlay-title {
+  font-size:clamp(22px,5.5vw,30px); font-weight:300; font-style:italic;
+  color:#3a1018; letter-spacing:1px;
+  text-align:center; margin-bottom:36px;
+}
+
+/* DATE PLANNER */
+.date-planner-form {
+  width:100%; max-width:460px;
+  display:flex; flex-direction:column; gap:16px;
+}
+.dp-section-label {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:3px; text-transform:uppercase;
+  color:rgba(120,30,50,0.45); margin-bottom:6px; display:block;
+}
+.dp-field-wrap { display:flex; flex-direction:column; gap:4px; }
+.dp-input {
+  width:100%; padding:14px 16px;
+  background:rgba(255,255,255,0.8);
+  border:1px solid rgba(181,64,90,0.2);
+  border-radius:0; font-family:'Cormorant Garamond', serif;
+  font-size:17px; font-weight:300; color:#1a0a0e;
+  outline:none; -webkit-appearance:none; appearance:none;
+  transition:border-color 0.3s ease;
+}
+.dp-input::placeholder { color:rgba(120,40,60,0.3); font-style:italic; }
+.dp-input:focus { border-color:rgba(181,64,90,0.5); background:rgba(255,255,255,1); }
+input[type="date"].dp-input, input[type="time"].dp-input { color:#1a0a0e; font-family:'Cormorant Garamond', serif; }
+input[type="date"].dp-input::-webkit-calendar-picker-indicator,
+input[type="time"].dp-input::-webkit-calendar-picker-indicator { opacity:0.35; cursor:pointer; filter:invert(20%) sepia(60%) saturate(400%) hue-rotate(300deg); }
+.dp-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.dp-textarea {
+  width:100%; min-height:100px; padding:14px 16px;
+  background:rgba(255,255,255,0.8); border:1px solid rgba(181,64,90,0.2);
+  border-radius:0; font-family:'Cormorant Garamond', serif;
+  font-size:17px; font-weight:300; color:#1a0a0e;
+  resize:none; outline:none; -webkit-appearance:none; line-height:1.7;
+  transition:border-color 0.3s ease;
+}
+.dp-textarea::placeholder { color:rgba(120,40,60,0.3); font-style:italic; }
+.dp-textarea:focus { border-color:rgba(181,64,90,0.5); background:rgba(255,255,255,1); }
+
+.dp-submit {
+  background:#b5405a; color:rgba(255,240,243,0.95);
+  border:1px solid #b5405a;
+  font-family:'Inter', sans-serif; font-size:10px; font-weight:400;
+  letter-spacing:5px; text-transform:uppercase;
+  padding:16px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:all 0.2s ease; margin-top:4px; border-radius:0;
+}
+.dp-submit:active { transform:scale(0.98); }
+.dp-success {
+  text-align:center; color:#7a1e34;
+  font-size:17px; font-weight:300; font-style:italic;
+  line-height:1.9; padding:24px;
+  background:rgba(255,255,255,0.7);
+  border:1px solid rgba(181,64,90,0.15); display:none;
+}
+.dp-success.show { display:block; }
+
+.saved-dates-section { width:100%; max-width:460px; margin-top:32px; }
+.saved-dates-label {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:4px; text-transform:uppercase;
+  color:rgba(122,30,52,0.3); margin-bottom:16px; display:block;
+  text-align:center;
+}
+.saved-date-item {
+  background:rgba(255,255,255,0.65);
+  border:1px solid rgba(181,64,90,0.15);
+  padding:16px 18px; margin-bottom:10px;
+}
+.saved-date-idea { font-size:16px; font-weight:300; color:#3a1018; font-style:italic; }
+.saved-date-meta { font-family:'Inter', sans-serif; font-size:11px; color:rgba(122,30,52,0.45); margin-top:4px; }
+
+/* LOVE LETTER */
+.letter-game { width:100%; max-width:460px; display:flex; flex-direction:column; gap:16px; }
+.letter-prompt {
+  background:rgba(255,255,255,0.7); border:1px solid rgba(181,64,90,0.15);
+  padding:20px 22px; font-size:18px; font-weight:300;
+  color:#3a1018; line-height:1.7; font-style:italic;
+}
+.letter-input {
+  width:100%; padding:16px 18px;
+  background:rgba(255,255,255,0.8); border:1px solid rgba(181,64,90,0.2);
+  font-family:'Cormorant Garamond', serif; font-size:17px; font-weight:300;
+  color:#1a0a0e; outline:none; resize:none; min-height:120px;
+  -webkit-appearance:none; line-height:1.8; border-radius:0;
+}
+.letter-input:focus { border-color:rgba(181,64,90,0.5); }
+.letter-btn {
+  align-self:flex-end;
+  background:transparent; color:#b5405a;
+  border:1px solid rgba(181,64,90,0.3);
+  font-family:'Inter', sans-serif; font-size:10px; font-weight:400;
+  letter-spacing:4px; text-transform:uppercase;
+  padding:13px 28px; cursor:pointer; border-radius:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.letter-response {
+  background:rgba(181,64,90,0.05); border:1px solid rgba(181,64,90,0.12);
+  padding:18px 20px; font-size:16px; font-weight:300; font-style:italic;
+  color:#5a1025; line-height:1.8; display:none;
+}
+.letter-response.show { display:block; }
+
+/* MEMORY */
+.memory-board {
+  display:grid; grid-template-columns:repeat(4, 1fr);
+  gap:8px; width:100%; max-width:320px;
+}
+.mem-card {
+  aspect-ratio:1; background:#b5405a; border-radius:2px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform 0.3s ease; user-select:none;
+}
+.mem-card.flipped, .mem-card.matched { background:rgba(255,255,255,0.85); }
+.mem-card-inner { display:none; }
+.mem-card.flipped .mem-card-inner, .mem-card.matched .mem-card-inner { display:block; }
+.mem-card.matched { opacity:0.4; pointer-events:none; }
+.mem-status { font-size:15px; font-weight:300; font-style:italic; color:#7a1e34; text-align:center; margin-top:16px; }
+
+/* LOVE NOTE */
+.lovenote-card {
+  max-width:460px; width:100%;
+  background:rgba(255,255,255,0.7); border:1px solid rgba(181,64,90,0.12);
+  padding:40px 32px; text-align:center;
+}
+.lovenote-quote {
+  font-size:clamp(17px,4.2vw,20px); font-weight:300; font-style:italic;
+  color:#3a1018; line-height:2; margin-bottom:28px;
+}
+.lovenote-sig {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:5px; text-transform:uppercase;
+  color:rgba(181,64,90,0.5);
+}
+
+/* MESSAGE REVISIT */
+.revisit-message {
+  max-width:460px; width:100%;
+  background:rgba(255,255,255,0.7); border:1px solid rgba(181,64,90,0.12);
+  padding:32px 28px;
+  font-size:17px; font-weight:300; font-style:italic;
+  color:#3a1018; line-height:2;
+}
+.revisit-meta {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:3px; text-transform:uppercase;
+  color:rgba(181,64,90,0.35); margin-top:20px;
+  text-align:right;
+}
+
+/* SHARED */
+.fade-in { animation:fadeIn 1.4s ease forwards; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+.cursor {
+  display:inline-block; width:1.5px; height:0.9em;
+  background:currentColor; margin-left:2px;
+  vertical-align:text-bottom;
+  animation:blink 0.9s step-end infinite;
+}
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+
+.divider {
+  width:40px; height:1px; background:rgba(181,64,90,0.2);
+  margin:28px auto;
+}
+
+/* Message preview in gallery */
+.gallery-msg-slide {
+  min-width:100vw; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:40px 32px;
+}
+.gallery-msg-inner {
+  max-width:400px; width:100%;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  padding:36px 28px; text-align:center;
+}
+.gallery-msg-eyebrow {
+  font-family:'Inter', sans-serif; font-size:9px; font-weight:400;
+  letter-spacing:5px; text-transform:uppercase;
+  color:rgba(255,255,255,0.2); margin-bottom:24px; display:block;
+}
+.gallery-msg-text {
+  font-size:16px; font-weight:300; font-style:italic;
+  color:rgba(255,255,255,0.75); line-height:1.9;
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- START -->
+  <div id="screen-start" class="screen active">
+    <div class="grain-overlay"></div>
+    <div class="particles" id="particles"></div>
+    <div class="start-center">
+      <div class="start-monogram">A letter for you</div>
+      <button class="start-btn" onclick="startJourney()">Begin</button>
+      <div class="start-tagline">take your time</div>
+    </div>
+  </div>
+
+  <!-- S1: Black -->
+  <div id="screen-s1" class="screen cinematic">
+    <div class="typo-text" id="text-s1">
+      <div class="hello-block">
+        <div class="hello-eyebrow">for abby</div>
+        <span id="hello-text"></span>
+        <div class="hello-rule"></div>
+      </div>
+      <div id="paragraphs-s1"></div>
+    </div>
+    <button class="next-btn" id="next-s1" onclick="goToS2()">Continue</button>
+  </div>
+
+  <!-- S2: Deep rose -->
+  <div id="screen-s2" class="screen cinematic">
+    <div class="typo-text" id="text-s2">
+      <div id="paragraphs-s2"></div>
+    </div>
+    <button class="next-btn" id="next-s2" onclick="goToS3()">Continue</button>
+  </div>
+
+  <!-- S3: Pale pink -->
+  <div id="screen-s3" class="screen cinematic">
+    <div class="typo-text" id="text-s3">
+      <div id="paragraphs-s3"></div>
+    </div>
+    <button class="next-btn" id="next-s3" onclick="showYN()">Continue</button>
+  </div>
+
+  <!-- YES/NO -->
+  <div id="screen-yn" class="screen">
+    <div class="yn-inner">
+      <div class="yn-eyebrow" id="yn-eyebrow">the question</div>
+      <p class="yn-question" id="yn-question"></p>
+      <div class="yn-buttons" id="yn-buttons">
+        <button class="yn-btn" id="btn-yes" onclick="sayYes()">Yes</button>
+        <button class="yn-btn" id="btn-no" onclick="runNo()">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YES -->
+  <div id="screen-yes" class="screen">
+    <div class="yes-explosion" id="yes-explosion"></div>
+    <p class="yes-text" id="yes-text"></p>
+  </div>
+
+  <!-- TEXTBOX -->
+  <div id="screen-textbox" class="screen">
+    <div class="textbox-wrap" id="textbox-wrap">
+      <div class="textbox-eyebrow">your turn</div>
+      <p class="textbox-label">Now it's your turn, Abby.</p>
+      <textarea id="abby-message" placeholder="Take your time, baby. Say everything you want to say…"></textarea>
+      <button class="submit-btn" onclick="submitMessage()">Send ♡</button>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div id="screen-gallery" class="screen">
+    <span class="gallery-label">Our Story</span>
+    <div style="position:relative;width:100%;height:100%;overflow:hidden;">
+      <div class="gallery-track" id="gallery-track"></div>
+      <button class="gallery-arrow prev" onclick="galleryPrev()">‹</button>
+      <button class="gallery-arrow next" onclick="galleryNext()">›</button>
+      <div class="gallery-nav-wrap" id="gallery-nav"></div>
+    </div>
+    <button class="gallery-continue" id="gallery-continue" onclick="goToFun()">Explore ›</button>
+  </div>
+
+  <!-- FUN -->
+  <div id="screen-fun" class="screen">
+    <div class="fun-header">
+      <span class="fun-eyebrow">our space</span>
+      <div class="fun-title">Us ♡</div>
+    </div>
+    <div class="fun-grid">
+      <div class="fun-card" onclick="openDatePlanner()">
+        <div class="fun-icon-wrap">🌸</div>
+        <div class="fun-card-title">Dates</div>
+        <div class="fun-card-sub">Plan something together</div>
+      </div>
+      <div class="fun-card" onclick="openLoveLetter()">
+        <div class="fun-icon-wrap">💌</div>
+        <div class="fun-card-title">Letters</div>
+        <div class="fun-card-sub">Finish the sentence</div>
+      </div>
+      <div class="fun-card" onclick="openMemoryGame()">
+        <div class="fun-icon-wrap">🎴</div>
+        <div class="fun-card-title">Memory</div>
+        <div class="fun-card-sub">Match the cards</div>
+      </div>
+      <div class="fun-card" onclick="openLoveNote()">
+        <div class="fun-icon-wrap">🥀</div>
+        <div class="fun-card-title">For You</div>
+        <div class="fun-card-sub">A little something extra</div>
+      </div>
+      <div class="fun-card" onclick="openGalleryOverlay()">
+        <div class="fun-icon-wrap">📸</div>
+        <div class="fun-card-title">Photos</div>
+        <div class="fun-card-sub">Our story again</div>
+      </div>
+      <div class="fun-card" onclick="openMessageOverlay()" id="msg-card" style="display:none">
+        <div class="fun-icon-wrap">💬</div>
+        <div class="fun-card-title">Your Message</div>
+        <div class="fun-card-sub">What you wrote to me</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: DATE PLANNER -->
+  <div class="overlay" id="overlay-date">
+    <button class="overlay-close" onclick="closeOverlay('overlay-date')">×</button>
+    <div class="overlay-eyebrow">plan together</div>
+    <p class="overlay-title">A Date 🌸</p>
+    <div class="date-planner-form" id="date-planner-form">
+      <div class="dp-field-wrap">
+        <span class="dp-section-label">Date idea</span>
+        <input type="text" class="dp-input" id="dp-idea" placeholder="e.g. Sunset picnic, movie night…" />
+      </div>
+      <div class="dp-row">
+        <div class="dp-field-wrap">
+          <span class="dp-section-label">Date</span>
+          <input type="date" class="dp-input" id="dp-date" />
+        </div>
+        <div class="dp-field-wrap">
+          <span class="dp-section-label">Time</span>
+          <input type="time" class="dp-input" id="dp-time" />
+        </div>
+      </div>
+      <div class="dp-field-wrap">
+        <span class="dp-section-label">Location</span>
+        <input type="text" class="dp-input" id="dp-location" placeholder="Where should we go?" />
+      </div>
+      <div class="dp-field-wrap">
+        <span class="dp-section-label">Notes</span>
+        <textarea class="dp-textarea" id="dp-notes" placeholder="Anything special you want to add…"></textarea>
+      </div>
+      <button class="dp-submit" onclick="submitDatePlan()">Save Our Date ♡</button>
+      <div class="dp-success" id="dp-success">Our date is set. ♡<br><br>I cannot wait.</div>
+    </div>
+    <div class="saved-dates-section" id="saved-dates-section" style="display:none;">
+      <span class="saved-dates-label">Saved dates</span>
+      <div id="saved-dates-list"></div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: LOVE LETTER -->
+  <div class="overlay" id="overlay-letter">
+    <button class="overlay-close" onclick="closeOverlay('overlay-letter')">×</button>
+    <div class="overlay-eyebrow">just between us</div>
+    <p class="overlay-title">Love Letters 💌</p>
+    <div class="letter-game">
+      <div class="letter-prompt" id="letter-prompt">Loading…</div>
+      <textarea class="letter-input" id="letter-input" placeholder="Write your answer here…"></textarea>
+      <button class="letter-btn" onclick="submitLetter()">Send ♡</button>
+      <div class="letter-response" id="letter-response"></div>
+      <button class="letter-btn" onclick="nextPrompt()" style="align-self:center;margin-top:4px;">Next →</button>
+    </div>
+  </div>
+
+  <!-- OVERLAY: MEMORY -->
+  <div class="overlay" id="overlay-memory">
+    <button class="overlay-close" onclick="closeOverlay('overlay-memory')">×</button>
+    <div class="overlay-eyebrow">a little game</div>
+    <p class="overlay-title">Memory Match 🎴</p>
+    <div class="memory-board" id="memory-board"></div>
+    <p class="mem-status" id="mem-status">Find all the matching pairs</p>
+    <button class="letter-btn" onclick="initMemory()" style="margin-top:20px;align-self:center;">Shuffle ↺</button>
+  </div>
+
+  <!-- OVERLAY: LOVE NOTE — updated with the letter's message -->
+  <div class="overlay" id="overlay-lovenote">
+    <button class="overlay-close" onclick="closeOverlay('overlay-lovenote')">×</button>
+    <div class="overlay-eyebrow">always</div>
+    <p class="overlay-title">For You, Abby 🥀</p>
+    <div class="lovenote-card">
+      <p class="lovenote-quote">
+        "It's been a while. I hope you're eating properly, sleeping properly, and taking care of yourself.<br><br>
+        Almost one and a half years of having you with me. I'm not used to this silence. I feel empty without you.<br><br>
+        I'm sorry for everything. For every wasted chance, every harsh word, every time I made you feel like I didn't care.<br><br>
+        I want to be the right person for you. I want to learn how to love you the way you actually deserve.<br><br>
+        Because I love you. I love you so much. And I really miss you. I miss talking to my baby.<br><br>
+        I choose you. Every single day."
+      </p>
+      <div class="divider"></div>
+      <div class="lovenote-sig">Always, yours ♡</div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: GALLERY (from fun page) -->
+  <div class="overlay" id="overlay-gallery">
+    <button class="overlay-close" onclick="closeOverlay('overlay-gallery')">×</button>
+    <div class="overlay-eyebrow">our story</div>
+    <p class="overlay-title">Photos 📸</p>
+    <div id="overlay-gallery-list" style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:16px;"></div>
+  </div>
+
+  <!-- OVERLAY: HER MESSAGE -->
+  <div class="overlay" id="overlay-message">
+    <button class="overlay-close" onclick="closeOverlay('overlay-message')">×</button>
+    <div class="overlay-eyebrow">from abby</div>
+    <p class="overlay-title">Your Message 💬</p>
+    <div class="revisit-message" id="revisit-message-text">
+      <div id="revisit-content" style="font-style:italic;color:#3a1018;line-height:2;font-size:17px;font-weight:300;"></div>
+      <div class="revisit-meta" id="revisit-meta"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ─── PARTICLES ───────────────────────────────────────
+(function(){
+  const c = document.getElementById('particles');
+  const colors = ['rgba(255,255,255,0.3)','rgba(181,64,90,0.4)','rgba(201,169,110,0.3)','rgba(255,200,210,0.25)'];
+  for(let i=0;i<50;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = (Math.random()*2.5+0.5).toFixed(1)+'px';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}; height:${size};
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${(Math.random()*10+7).toFixed(1)}s;
+      animation-delay:${(Math.random()*10).toFixed(1)}s;
+    `;
+    c.appendChild(p);
+  }
+})();
+
+// ─── SCREEN MANAGEMENT ───────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+}
+
+// ─── AUTO SCROLL ─────────────────────────────────────
+function makeAutoScroller(screenEl) {
+  let userScrolledUp = false, rafId = null;
+  function scrollToBottom(){ screenEl.scrollTop = screenEl.scrollHeight; }
+  function tick(){ if(!userScrolledUp) scrollToBottom(); rafId = requestAnimationFrame(tick); }
+  function onScroll(){
+    const atBottom = screenEl.scrollHeight - screenEl.scrollTop - screenEl.clientHeight < 32;
+    userScrolledUp = !atBottom;
+  }
+  screenEl.addEventListener('scroll', onScroll, { passive:true });
+  return {
+    start(){ userScrolledUp=false; rafId=requestAnimationFrame(tick); },
+    stop(){ if(rafId){ cancelAnimationFrame(rafId); rafId=null; } }
+  };
+}
+const s1Scroller = makeAutoScroller(document.getElementById('screen-s1'));
+const s2Scroller = makeAutoScroller(document.getElementById('screen-s2'));
+const s3Scroller = makeAutoScroller(document.getElementById('screen-s3'));
+
+// ─── TYPEWRITER ───────────────────────────────────────
+function typeWriter(el, text, speed, onDone){
+  el.textContent = '';
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  el.appendChild(cursor);
+  const iv = setInterval(()=>{
+    el.insertBefore(document.createTextNode(text[i]||''), cursor);
+    i++;
+    if(i >= text.length){
+      clearInterval(iv);
+      setTimeout(()=>{ cursor.remove(); if(onDone) onDone(); }, 400);
+    }
+  }, speed);
+}
+
+function typeParagraphs(container, paragraphs, speed, onDone){
+  container.innerHTML = '';
+  let idx = 0;
+  function next(){
+    if(idx >= paragraphs.length){ if(onDone) onDone(); return; }
+    const div = document.createElement('div');
+    div.className = 'paragraph-block';
+    container.appendChild(div);
+    const txt = paragraphs[idx++];
+    typeWriter(div, txt, speed, ()=>{
+      const pause = Math.min(1400, 600 + txt.length * 4);
+      setTimeout(next, pause);
+    });
+  }
+  next();
+}
+
+// ─── CONTENT ──────────────────────────────────────────
+const s1Hello = "Hello, Abby.";
+const s1Paragraphs = [
+  "It's been a while. Kamusta na? I hope you're eating properly, sleeping properly, and taking care of yourself.",
+  "I've been busy these past few days while we weren't talking. Nagka-fiesta dito sa amin, and we had a long choir mass kanina lang. I got to spend some time alone with myself.",
+  "It was refreshing, honestly. Calming. It helped clear my head from everything that's been running through it.",
+  "But even with all that peace and quiet, I feel empty. I feel incomplete. I haven't felt like this in a while, ngl.",
+  "Almost one and a half years of having you with me, and suddenly silence. I'm not used to this.",
+  "Dati, I was used to being alone. But it feels different now. And I don't think I can get used to this.",
+  "I know you might be thinking I've already given up on us. But believe me, I haven't. I couldn't. These past few days may have looked easy from the outside. But they haven't been easy for me."
+];
+const s2Paragraphs = [
+  "I know I haven't been a great boyfriend lately. And I have things about myself that I need to work on, especially how I've been treating you.",
+  "I've had time to think, and I know there are things I could've handled better. But what hit me harder was realizing that even with all the chances I was given, I wasn't really trying at all. That made me sick.",
+  "But I'm not here to keep beating myself up over it.",
+  "I'm sorry for everything.",
+  "For everything I've ever done to hurt you.",
+  "For every long but empty apology.",
+  "For every wasted chance.",
+  "For every selfish, egoistic, manipulative, and gaslighting thing I've said.",
+  "For every harsh tone that came out of my mouth.",
+  "For every time I made you feel like I didn't care.",
+  "I understand now, even when I was just pointing something out, I should have been gentler about it.",
+  "You've told me how you want to be loved so many times. And I just ignored it. Instead of listening, And I expected you to love me the way I wanted while ignoring you.",
+  "All of that made me think, maybe I'm not the right person for you. Maybe we're not compatible.",
+  "But thinking more deeply about it, that wasn't right either.",
+  "Because if you really love someone, you give them everything.",
+  "So instead of giving up and walking away, I thought deeper."
+];
+const s3Paragraphs = [
+  "I want to be the right person for you.",
+  "I want to learn how to love you, the way you actually deserve to be loved.",
+  "I want to learn how to be truly compatible with you.",
+  "So to answer the question I wasn't able to answer before,",
+  "Oo. Gustong-gusto ko pa itong ipagpatuloy.",
+  "I'm sorry again. For everything.",
+  "I will learn to be the right person for you. To love you the right way. To be the boyfriend you deserve. Because I love you. I love you so much.",
+  "And I really miss you. I miss talking to my baby.",
+  "It's a little awkward to say this right now because ayun nga, we're still not okay. But I'm saying it anyway, because I mean every word.",
+  "So now it's my turn to ask."
+];
+const ynQuestion = "Can you give me one final chance?";
+
+// ─── GALLERY SLIDES ──────────────────────────────────
+// Each entry: { label, img } — img is the filename (place images in same folder as HTML)
+const gallerySlides = [
+  { label: "The beginning",                        img: "tb.png" },
+  { label: "First Ever Surprise Meet",             img: "fesm.png" },
+  { label: "First Date",                           img: "fd.png" },
+  { label: "First Photobooth",                     img: "fp.png" },
+  { label: "Birthday Meet",                        img: "bm.png" },
+  { label: "Our Promise Ring",                     img: "opr.png" },
+  { label: "Unli-Wings date",                      img: "uwd.png" },
+  { label: "Yummy unli chicken and fries",         img: "yucaf.png" },
+  { label: "First hangout",                        img: "fh.png" },
+  { label: "First Manila date/Valentines day Date",img: "fmdvdd.png" },
+  { label: "First Real Flowers",                   img: "fsrw.png" },
+  { label: "Buldak Hangout",                       img: "bh.png" },
+  { label: "A Special Gift",                       img: "asg.png" },
+  { label: "A Special Day ;)",                     img: "asd.png" },
+  { label: "Our Recent Meetup",                    img: "orm.png" },
+];
+let galleryIndex = 0;
+
+// ─── START ────────────────────────────────────────────
+function startJourney(){
+  showScreen('screen-s1');
+  s1Scroller.start();
+  const helloEl = document.getElementById('hello-text');
+  typeWriter(helloEl, s1Hello, 80, ()=>{
+    setTimeout(()=>{
+      typeParagraphs(document.getElementById('paragraphs-s1'), s1Paragraphs, 36, ()=>{
+        s1Scroller.stop();
+        document.getElementById('next-s1').classList.add('visible');
+      });
+    }, 600);
+  });
+}
+
+function goToS2(){
+  s1Scroller.stop();
+  showScreen('screen-s2');
+  s2Scroller.start();
+  setTimeout(()=>{
+    typeParagraphs(document.getElementById('paragraphs-s2'), s2Paragraphs, 34, ()=>{
+      s2Scroller.stop();
+      document.getElementById('next-s2').classList.add('visible');
+    });
+  }, 400);
+}
+
+function goToS3(){
+  s2Scroller.stop();
+  showScreen('screen-s3');
+  s3Scroller.start();
+  setTimeout(()=>{
+    typeParagraphs(document.getElementById('paragraphs-s3'), s3Paragraphs, 36, ()=>{
+      s3Scroller.stop();
+      document.getElementById('next-s3').classList.add('visible');
+    });
+  }, 400);
+}
+
+function showYN(){
+  s3Scroller.stop();
+  showScreen('screen-yn');
+  const qEl = document.getElementById('yn-question');
+  const eyebrow = document.getElementById('yn-eyebrow');
+  noCount = 0;
+  const noBtn = document.getElementById('btn-no');
+  // Reset no button to its normal inline position
+  noBtn.style.cssText = '';
+  noBtn.style.opacity = '1';
+  noBtn.textContent = 'No';
+  setTimeout(()=>{
+    eyebrow.classList.add('visible');
+    qEl.textContent = ynQuestion;
+    setTimeout(()=>{ qEl.classList.add('visible'); }, 300);
+  }, 400);
+}
+
+// ─── NO BUTTON ────────────────────────────────────────
+let noCount = 0;
+
+function runNo(){
+  noCount++;
+  const noBtn = document.getElementById('btn-no');
+  const yesBtn = document.getElementById('btn-yes');
+
+  if(noCount === 1){
+    // Escape to a random position away from yes button
+    noBtn.style.position = 'fixed';
+    noBtn.style.transition = 'all 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+    noBtn.style.left = (Math.random() > 0.5 ? '70' : '5') + 'vw';
+    noBtn.style.top = (20 + Math.random() * 55) + 'vh';
+    noBtn.style.transform = 'rotate(-8deg)';
+    noBtn.style.zIndex = '50';
+  } else if(noCount === 2){
+    noBtn.style.left = (Math.random() > 0.5 ? '65' : '10') + 'vw';
+    noBtn.style.top = (15 + Math.random() * 60) + 'vh';
+    noBtn.style.transform = 'rotate(6deg)';
+  } else if(noCount >= 3){
+    noBtn.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    noBtn.style.opacity = '0';
+    noBtn.style.transform = (noBtn.style.transform || '') + ' scale(0)';
+    setTimeout(()=>{ noBtn.style.display = 'none'; }, 600);
+  }
+}
+
+// ─── YES ──────────────────────────────────────────────
+function sayYes(){
+  showScreen('screen-yes');
+  spawnHearts();
+  const yesEl = document.getElementById('yes-text');
+  setTimeout(()=>{
+    yesEl.classList.add('visible');
+    typeWriter(yesEl, "YESSSSS LETS GOOO!! 🎉🎊💕", 55, ()=>{
+      setTimeout(()=>{
+        yesEl.textContent = '';
+        typeWriter(yesEl, "Thank you, baby. Thank you for giving me one final chance. Now it's your turn. Take your time.", 40, ()=>{
+          setTimeout(goToTextbox, 1400);
+        });
+      }, 1800);
+    });
+  }, 500);
+}
+
+function spawnHearts(){
+  const container = document.getElementById('yes-explosion');
+  const symbols = ['♡','♥','💕','✨','🌸','💗','🥀'];
+  function spawn(){
+    if(!document.getElementById('screen-yes').classList.contains('active')) return;
+    const h = document.createElement('div');
+    h.className = 'heart-particle';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = (8 + Math.random()*84) + '%';
+    h.style.top = (25 + Math.random()*50) + '%';
+    h.style.animationDelay = '0s';
+    h.style.fontSize = (14 + Math.random()*16) + 'px';
+    container.appendChild(h);
+    setTimeout(()=> h.remove(), 2400);
+  }
+  for(let i=0;i<24;i++){
+    setTimeout(spawn, i * 80);
+  }
+  const iv = setInterval(()=>{
+    if(!document.getElementById('screen-yes').classList.contains('active')){ clearInterval(iv); return; }
+    spawn();
+  }, 350);
+  setTimeout(()=> clearInterval(iv), 6000);
+}
+
+// ─── TEXTBOX ─────────────────────────────────────────
+function goToTextbox(){
+  showScreen('screen-textbox');
+  setTimeout(()=>{ document.getElementById('textbox-wrap').classList.add('visible'); }, 300);
+}
+
+let abbyMessageText = '';
+let abbyMessageTime = null;
+
+function submitMessage(){
+  const msg = document.getElementById('abby-message').value.trim();
+  if(!msg) return;
+  abbyMessageText = msg;
+  abbyMessageTime = new Date();
+  saveToFirebase('abby_message', { text: msg, timestamp: Date.now() });
+  document.getElementById('msg-card').style.display = '';
+  document.getElementById('textbox-wrap').innerHTML = '<p style="font-size:clamp(18px,4.5vw,24px);font-weight:300;font-style:italic;color:#7a1e34;text-align:center;line-height:2;opacity:0;animation:fadeIn 1.4s ease forwards;">Thank you for saying that, baby.<br><br>I love you. ♡</p>';
+  document.getElementById('textbox-wrap').classList.add('visible');
+  setTimeout(initGallery, 3000);
+}
+
+// ─── GALLERY ─────────────────────────────────────────
+function initGallery(){
+  showScreen('screen-gallery');
+  const track = document.getElementById('gallery-track');
+  const nav = document.getElementById('gallery-nav');
+  track.innerHTML = ''; nav.innerHTML = '';
+
+  gallerySlides.forEach((s, i)=>{
+    const slide = document.createElement('div');
+    slide.className = 'gallery-slide';
+
+    // Try to show image; fall back to placeholder if not found
+    const imgEl = document.createElement('img');
+    imgEl.className = 'gallery-photo';
+    imgEl.alt = s.label;
+    imgEl.src = s.img;
+    imgEl.onerror = function(){
+      this.style.display = 'none';
+      placeholder.style.display = 'flex';
+    };
+
+    const placeholder = document.createElement('div');
+    placeholder.className = 'gallery-placeholder';
+    placeholder.style.display = 'none';
+    placeholder.innerHTML = `
+      <div class="gallery-placeholder-icon">📷</div>
+      <div class="gallery-placeholder-text">Add photo</div>
+    `;
+
+    const dateEl = document.createElement('div');
+    dateEl.className = 'gallery-date';
+    dateEl.textContent = s.label;
+
+    slide.appendChild(imgEl);
+    slide.appendChild(placeholder);
+    slide.appendChild(dateEl);
+    track.appendChild(slide);
+
+    const dot = document.createElement('div');
+    dot.className = 'gallery-dot' + (i===0?' active':'');
+    nav.appendChild(dot);
+  });
+
+  // Add message slide if she wrote something
+  if(abbyMessageText){
+    const msgSlide = document.createElement('div');
+    msgSlide.className = 'gallery-msg-slide';
+    msgSlide.innerHTML = `
+      <div class="gallery-msg-inner">
+        <span class="gallery-msg-eyebrow">from abby</span>
+        <div class="gallery-msg-text">${escapeHtml(abbyMessageText)}</div>
+      </div>
+    `;
+    track.appendChild(msgSlide);
+    const dot = document.createElement('div');
+    dot.className = 'gallery-dot';
+    nav.appendChild(dot);
+  }
+
+  galleryIndex = 0;
+  updateGallery();
+  setTimeout(()=>{ document.getElementById('gallery-continue').classList.add('visible'); }, 3000);
+}
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateGallery(){
+  const track = document.getElementById('gallery-track');
+  track.style.transition = 'transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94)';
+  track.style.transform = `translateX(-${galleryIndex*100}vw)`;
+  document.querySelectorAll('.gallery-dot').forEach((d,i)=>{
+    d.classList.toggle('active', i===galleryIndex);
+  });
+}
+
+const totalGallerySlides = ()=> document.querySelectorAll('#gallery-track > *').length;
+function galleryNext(){ if(galleryIndex < totalGallerySlides()-1){ galleryIndex++; updateGallery(); } }
+function galleryPrev(){ if(galleryIndex > 0){ galleryIndex--; updateGallery(); } }
+
+function goToFun(){ showScreen('screen-fun'); }
+
+// ─── TOUCH SWIPE GALLERY ─────────────────────────────
+let tsX = null;
+document.getElementById('screen-gallery').addEventListener('touchstart', e=>{ tsX=e.touches[0].clientX; }, {passive:true});
+document.getElementById('screen-gallery').addEventListener('touchend', e=>{
+  if(tsX===null) return;
+  const dx = e.changedTouches[0].clientX - tsX;
+  if(Math.abs(dx)>40){ dx<0 ? galleryNext() : galleryPrev(); }
+  tsX = null;
+}, {passive:true});
+
+// ─── OVERLAYS ────────────────────────────────────────
+function openOverlay(id){ document.getElementById(id).classList.add('open'); }
+function closeOverlay(id){ document.getElementById(id).classList.remove('open'); }
+function openDatePlanner(){ openOverlay('overlay-date'); loadSavedDates(); }
+function openLoveLetter(){ openOverlay('overlay-letter'); initPrompt(); }
+function openMemoryGame(){ openOverlay('overlay-memory'); initMemory(); }
+function openLoveNote(){ openOverlay('overlay-lovenote'); }
+
+function openGalleryOverlay(){
+  const list = document.getElementById('overlay-gallery-list');
+  list.innerHTML = '';
+  gallerySlides.forEach(s=>{
+    const item = document.createElement('div');
+    item.style.cssText = 'display:flex;align-items:center;gap:16px;background:rgba(255,255,255,0.65);border:1px solid rgba(181,64,90,0.12);padding:18px 20px;';
+
+    const imgThumb = document.createElement('img');
+    imgThumb.src = s.img;
+    imgThumb.alt = s.label;
+    imgThumb.style.cssText = 'width:52px;height:64px;object-fit:cover;border:1px solid rgba(181,64,90,0.1);flex-shrink:0;border-radius:1px;';
+    imgThumb.onerror = function(){
+      this.style.display='none';
+      fallback.style.display='flex';
+    };
+
+    const fallback = document.createElement('div');
+    fallback.style.cssText = 'width:52px;height:64px;background:rgba(181,64,90,0.06);border:1px solid rgba(181,64,90,0.1);display:none;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;';
+    fallback.textContent = '📷';
+
+    const info = document.createElement('div');
+    info.innerHTML = `
+      <div style="font-size:16px;font-weight:300;font-style:italic;color:#3a1018;">${s.label}</div>
+    `;
+
+    item.appendChild(imgThumb);
+    item.appendChild(fallback);
+    item.appendChild(info);
+    list.appendChild(item);
+  });
+
+  if(abbyMessageText){
+    const msgItem = document.createElement('div');
+    msgItem.style.cssText = 'background:rgba(181,64,90,0.04);border:1px solid rgba(181,64,90,0.12);padding:20px 22px;';
+    msgItem.innerHTML = `
+      <div style="font-family:'Inter',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(122,30,52,0.35);margin-bottom:12px;">From Abby</div>
+      <div style="font-size:16px;font-weight:300;font-style:italic;color:#3a1018;line-height:1.9;">${escapeHtml(abbyMessageText)}</div>
+    `;
+    list.appendChild(msgItem);
+  }
+  openOverlay('overlay-gallery');
+}
+
+function openMessageOverlay(){
+  if(!abbyMessageText) return;
+  document.getElementById('revisit-content').textContent = abbyMessageText;
+  if(abbyMessageTime){
+    document.getElementById('revisit-meta').textContent = abbyMessageTime.toLocaleDateString('en-PH', {year:'numeric',month:'long',day:'numeric'});
+  }
+  openOverlay('overlay-message');
+}
+
+// ─── DATE PLANNER ────────────────────────────────────
+let savedDates = [];
+function submitDatePlan(){
+  const idea = document.getElementById('dp-idea').value.trim();
+  const date = document.getElementById('dp-date').value;
+  const time = document.getElementById('dp-time').value;
+  const location = document.getElementById('dp-location').value.trim();
+  const notes = document.getElementById('dp-notes').value.trim();
+  if(!idea && !date) return;
+  const plan = { idea, date, time, location, notes, timestamp: Date.now() };
+  savedDates.push(plan);
+  saveToFirebase('date_plan', plan);
+  document.getElementById('dp-success').classList.add('show');
+  setTimeout(()=>{
+    document.getElementById('dp-success').classList.remove('show');
+    loadSavedDates();
+    document.getElementById('dp-idea').value = '';
+    document.getElementById('dp-date').value = '';
+    document.getElementById('dp-time').value = '';
+    document.getElementById('dp-location').value = '';
+    document.getElementById('dp-notes').value = '';
+  }, 3000);
+}
+
+function loadSavedDates(){
+  const section = document.getElementById('saved-dates-section');
+  const list = document.getElementById('saved-dates-list');
+  if(savedDates.length === 0){ section.style.display='none'; return; }
+  section.style.display = '';
+  list.innerHTML = '';
+  savedDates.forEach(d=>{
+    const el = document.createElement('div');
+    el.className = 'saved-date-item';
+    let meta = [];
+    if(d.date) meta.push(new Date(d.date+'T00:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}));
+    if(d.time) meta.push(d.time);
+    if(d.location) meta.push(d.location);
+    el.innerHTML = `
+      <div class="saved-date-idea">${d.idea || 'Date'}</div>
+      ${meta.length ? `<div class="saved-date-meta">${meta.join(' · ')}</div>` : ''}
+      ${d.notes ? `<div style="font-size:14px;font-weight:300;font-style:italic;color:rgba(58,16,24,0.55);margin-top:6px;line-height:1.6;">${d.notes}</div>` : ''}
+    `;
+    list.appendChild(el);
+  });
+}
+
+// ─── LOVE LETTER ─────────────────────────────────────
+const prompts = [
+  "The moment I knew I liked you was when…",
+  "My favorite memory of us is…",
+  "I feel safest with you when…",
+  "One thing I want us to do together is…",
+  "What I love most about you is…",
+  "You make me feel…",
+  "I'm grateful for you because…",
+  "My favorite thing about your laugh is…",
+  "When I imagine our future, I see…",
+  "The small thing you do that means the most to me is…"
+];
+let promptIdx = 0;
+function initPrompt(){ document.getElementById('letter-prompt').textContent = prompts[promptIdx % prompts.length]; }
+function nextPrompt(){
+  promptIdx++;
+  initPrompt();
+  document.getElementById('letter-input').value = '';
+  document.getElementById('letter-response').classList.remove('show');
+}
+function submitLetter(){
+  const v = document.getElementById('letter-input').value.trim();
+  if(!v) return;
+  const r = document.getElementById('letter-response');
+  r.textContent = "That's beautiful. I'm keeping that forever. ♡";
+  r.classList.add('show');
+}
+
+// ─── MEMORY GAME ─────────────────────────────────────
+const memEmojis = ['💕','🌸','✨','💌','🥀','🎶','💫','🌙'];
+let memFlipped = [], memMatched = 0, memLock = false;
+function initMemory(){
+  memMatched = 0; memFlipped = []; memLock = false;
+  const board = document.getElementById('memory-board');
+  board.innerHTML = '';
+  document.getElementById('mem-status').textContent = 'Find all the matching pairs';
+  const all = [...memEmojis,...memEmojis].sort(()=>Math.random()-0.5);
+  all.forEach(em=>{
+    const c = document.createElement('div');
+    c.className = 'mem-card';
+    c.dataset.val = em;
+    c.innerHTML = `<span class="mem-card-inner">${em}</span>`;
+    c.addEventListener('click', ()=> flipCard(c));
+    board.appendChild(c);
+  });
+}
+function flipCard(c){
+  if(memLock || c.classList.contains('flipped') || c.classList.contains('matched')) return;
+  c.classList.add('flipped');
+  memFlipped.push(c);
+  if(memFlipped.length === 2){
+    memLock = true;
+    setTimeout(()=>{
+      if(memFlipped[0].dataset.val === memFlipped[1].dataset.val){
+        memFlipped.forEach(x=> x.classList.add('matched'));
+        memMatched++;
+        if(memMatched === memEmojis.length)
+          document.getElementById('mem-status').textContent = 'You matched them all 💕';
+      } else {
+        memFlipped.forEach(x=> x.classList.remove('flipped'));
+      }
+      memFlipped = []; memLock = false;
+    }, 800);
+  }
+}
+
+// ─── FIREBASE ────────────────────────────────────────
+const firebaseConfig = {
+  apiKey: "AIzaSyC3VLPkrmsv6n6hSNhUzNCvqbAXbQ7Yn80",
+  authDomain: "abby-5059a.firebaseapp.com",
+  projectId: "abby-5059a",
+  storageBucket: "abby-5059a.firebasestorage.app",
+  messagingSenderId: "993521784463",
+  appId: "1:993521784463:web:6bfc283d7fa3051ad8c2fa",
+  measurementId: "G-KTM81EKW9X"
+};
+
+let db = null;
+
+async function initFirebase(){
+	try {
+		const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
+		const { getFirestore, collection, addDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+		const app = initializeApp(firebaseConfig);
+		db = getFirestore(app);
+		db._addDoc = addDoc;
+		db._collection = collection;
+	} catch(e){ console.warn('Firebase not configured:', e.message); }
+}
+
+async function saveToFirebase(collectionName, data){
+  if(!db){
+    try { localStorage.setItem(collectionName+'_'+Date.now(), JSON.stringify(data)); } catch(e){}
+    return;
+  }
+  try {
+    await db._addDoc(db._collection(db, collectionName), data);
+  } catch(e){ console.error('Firebase error:', e); }
+}
+
+initFirebase();
+</script>
+</body>
+</html>
